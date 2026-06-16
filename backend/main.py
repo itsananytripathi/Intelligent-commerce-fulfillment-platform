@@ -2,6 +2,7 @@
 Main entry point for the Intelligent Commerce & Fulfillment Platform (ICFP) backend.
 """
 
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from agents.supervisor import SupervisorAgent
@@ -11,9 +12,13 @@ from models.eta_model import get_eta_model
 app = FastAPI(title="ICFP Backend API")
 
 # Configure CORS
+# Get frontend URL from environment variable or use localhost for development
+frontend_url = os.getenv("FRONTEND_URL", "http://localhost:3000")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
+        frontend_url,
         "http://localhost:3000",
         "http://127.0.0.1:3000",
         "http://localhost:3001",

@@ -544,6 +544,60 @@ NEXT_PUBLIC_API_URL=http://localhost:8000
 
 ---
 
+## 🚀 Deployment Guide
+
+### Production Deployment
+
+**Frontend (Vercel)**
+- Deployed on: [Vercel](https://vercel.com)
+- Configuration: `frontend/vercel.json`
+- Environment Variables: `frontend/.env.production`
+
+**Backend (Render)**
+- Deployed on: [Render](https://render.com)
+- Configuration: `backend/render.yaml`, `backend/Dockerfile`
+- Environment Variables: `backend/.env.production`
+
+**Database**
+- PostgreSQL: Render PostgreSQL
+- Neo4j: Optional (Neo4j Aura or self-hosted)
+
+### Quick Deployment Steps
+
+1. **Deploy Frontend to Vercel**
+   ```bash
+   cd frontend
+   vercel --prod
+   ```
+
+2. **Deploy PostgreSQL to Render**
+   - Create PostgreSQL database on Render
+   - Note connection string
+
+3. **Deploy Backend to Render**
+   - Connect GitHub repository to Render
+   - Configure environment variables
+   - Deploy using `backend/render.yaml`
+
+4. **Configure Integration**
+   - Update frontend `NEXT_PUBLIC_API_URL` with backend URL
+   - Update backend `FRONTEND_URL` with frontend URL
+   - Update backend CORS configuration
+
+### Detailed Documentation
+
+- **Deployment Guide**: [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md)
+- **Deployment Checklist**: [DEPLOYMENT_CHECKLIST.md](./DEPLOYMENT_CHECKLIST.md)
+- **Troubleshooting Guide**: [TROUBLESHOOTING.md](./TROUBLESHOOTING.md)
+
+### Live URLs
+
+- **Frontend**: [To be added after deployment]
+- **Backend**: [To be added after deployment]
+- **API Documentation**: [To be added after deployment]/docs
+
+---
+
 ## 🚀 Future Roadmap
 
 ### Phase 1: Enhanced ML Capabilities

@@ -50,3 +50,10 @@ export async function fetchWithRetry(
     throw error;
   }
 }
+
+/**
+ * Get health check URL for the backend
+ */
+export function getHealthCheckUrl(): string {
+  return `${API_BASE_URL}/health`;
+}
